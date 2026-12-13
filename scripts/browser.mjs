@@ -15,7 +15,7 @@ export async function launch(){
  let requestId=0;const pending=new Map();
  createInterface({input:server.stdout}).on('line',line=>{const r=JSON.parse(line);pending.get(r.id)?.(r);pending.delete(r.id);});
  server.stderr.on('data',data=>process.stderr.write(data));
- const browser=await chromium.launch({executablePath:'/opt/meta-chromium/chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-crash-reporter','--disable-crashpad-for-testing','--no-zygote','--single-process','--hatch-webgl-allowed-domains-file='+policy,'--hatch-webgl-allowed-domains-sha256='+sha]});
+ let browser;try{browser=await chromium.launch({executablePath:'/opt/meta-chromium/chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-crash-reporter','--disable-crashpad-for-testing','--no-zygote','--single-process','--hatch-webgl-allowed-domains-file='+policy,'--hatch-webgl-allowed-domains-sha256='+sha]});}catch(error){server.kill();throw error;}
  const context=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1});
  // No sockets are opened: local page requests use the starter server's stdio mode.
  await context.route('**/*',async route=>{

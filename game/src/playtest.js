@@ -1,5 +1,5 @@
 import { createGame, press, release, tick, buy, switchSpot, newDay } from './logic.js';
-import { phase, RODS } from './config.js';
+import { phase, RODS, FIGHT_PATTERNS } from './config.js';
 function assert(condition, label) { if (!condition) throw new Error('Playtest: ' + label); }
 export function completeCast(s, power = .8) {
   press(s); tick(s,(power-.08)/.68); release(s);
@@ -8,7 +8,8 @@ export function completeCast(s, power = .8) {
   assert(s.mode==='bite','a cast reaches the bite window'); press(s);
   steps=0;
   while(s.mode==='fight'&&steps++<5000){
-    const nextRun=((s.fightTime+.02)%5.4)<2.15;
+    const p=FIGHT_PATTERNS[s.fish.id];
+    const nextRun=((s.fightTime+.02)%p.cycle)<p.run;
     tick(s,.02,nextRun?s.tension<.35:s.tension<.65);
   }
   assert(s.mode==='landed','a managed fight lands');

@@ -3,3 +3,4 @@ node_modules/
 .chrome-profile/
 .git-work/
 artifacts/
+commits.bundle

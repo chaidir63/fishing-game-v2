@@ -1,4 +1,4 @@
-import { SPOTS, FISH, RODS, BAITS, DAY_SECONDS, clamp, phase } from './config.js';
+import { SPOTS, FISH, RODS, BAITS, DAY_SECONDS, FIGHT_PATTERNS, clamp, phase } from './config.js';
 import { random } from './random.js';
 export function createGame(seed = 73) {
   return { rng: random(seed), seed, day: 1, clock: 0, elapsed: 0, mode: 'ready', spot: 0,
@@ -50,8 +50,10 @@ export function tick(s, dt, held = false) {
   else if (s.mode === 'bite' && s.timer <= 0) lose(s, 'Missed the bite. Watch for the gold rings.');
   else if (s.mode === 'fight') {
     s.fightTime += dt;
-    s.run = (s.fightTime % 5.4) < 2.15;
-    s.tension = clamp(s.tension + dt * (held ? (s.run ? 0.35 : 0.15) : (s.run ? -0.12 : -0.25)) / (0.9 + s.rod * 0.16));
+    const pattern = FIGHT_PATTERNS[s.fish.id];
+    s.run = (s.fightTime % pattern.cycle) < pattern.run;
+    const heft = .9 + s.fish.weight * .035;
+    s.tension = clamp(s.tension + dt * (held ? (s.run ? 0.35 * pattern.pull * heft : 0.15) : (s.run ? -0.12 : -0.25)) / (0.9 + s.rod * 0.16));
     if (s.tension < 0.08) s.slack += dt; else s.slack = 0;
     const sweet = s.tension >= 0.27 && s.tension <= 0.76;
     if (held && sweet) s.stamina = Math.max(0, s.stamina - dt * (s.run ? 0.045 : 0.17) * RODS[s.rod].strength);

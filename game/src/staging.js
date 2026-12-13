@@ -14,7 +14,7 @@ export function stage(query) {
   switchSpot(s,0);s.clock=130;completeCast(s,.78);
   // Rewind only the current catch to its in-progress fight; previous catches stay accounted.
   const f=s.catches.pop();s.coins-=f.value;s.earned-=f.value;s.landed--;s.fish=f;
-  s.mode='fight';s.fightTime=3.6;s.run=false;s.tension=.52;s.stamina=.48;
+  s.clock=130;s.mode='fight';s.fightTime=3.6;s.run=false;s.tension=.52;s.stamina=.48;
  }else if(name==='cast'){
   switchSpot(s,1);s.clock=28;
   if(s.coins>=45)buy(s,'bait',2);

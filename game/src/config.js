@@ -21,6 +21,13 @@ export const BAITS = [
   { name: 'Copper spinner', price: 28, hint: 'Trout · long casts' },
   { name: 'Silver minnow', price: 45, hint: 'Bass · catfish' },
 ];
+export const FIGHT_PATTERNS = [
+  { cycle: 4.6, run: 1.6, pull: .92 },
+  { cycle: 3.8, run: 1.3, pull: .78 },
+  { cycle: 7.0, run: 3.0, pull: 1.13 },
+  { cycle: 5.4, run: 2.15, pull: 1.08 },
+  { cycle: 4.1, run: 1.7, pull: 1.02 },
+];
 export const DAY_SECONDS = 240;
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export function phase(s) { return s.clock < 72 ? 'DAWN' : s.clock < 165 ? 'DAY' : 'DUSK'; }
