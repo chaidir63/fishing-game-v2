@@ -1,3 +1,5 @@
+[![Rank](https://make.fun/badge/best-fishing-game-20261213-1200/chaidir63/fishing-game-v2/rank.svg)](https://make.fun/c/best-fishing-game-20261213-1200) [![Reward](https://make.fun/badge/best-fishing-game-20261213-1200/chaidir63/fishing-game-v2/reward.svg)](https://make.fun/c/best-fishing-game-20261213-1200)
+
 # Gilded Current
 
 An offline canvas fishing game: three illustrated shores, five anatomically distinct species, species-specific runs, a four-minute day, permanent tackle upgrades and a balanced daily ledger.
