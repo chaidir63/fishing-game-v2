@@ -1,4 +1,4 @@
-[![Rank](https://make.fun/badge/best-fishing-game-20261213-1200/chaidir63/fishing-game-v2/rank.svg)](https://make.fun/c/best-fishing-game-20261213-1200) [![Reward](https://make.fun/badge/best-fishing-game-20261213-1200/chaidir63/fishing-game-v2/reward.svg)](https://make.fun/c/best-fishing-game-20261213-1200)
+[![make.fun](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/c/best-fishing-game-20261213-1200) [![Rank](https://make.fun/badge/best-fishing-game-20261213-1200/chaidir63/fishing-game-v2/rank.svg)](https://make.fun/c/best-fishing-game-20261213-1200) [![Reward](https://make.fun/badge/best-fishing-game-20261213-1200/chaidir63/fishing-game-v2/reward.svg)](https://make.fun/c/best-fishing-game-20261213-1200)
 
 # Gilded Current
 
