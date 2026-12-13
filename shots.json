@@ -1,5 +1,6 @@
 [
-  { "name": "1-start.jpg", "query": "?shot=start&seed=1" },
-  { "name": "2-play.jpg", "query": "?shot=play&seed=1" },
-  { "name": "3-end.jpg", "query": "?shot=end&seed=1" }
+  { "name": "1-fight.jpg", "query": "?shot=cover&seed=15" },
+  { "name": "2-willow-cast.jpg", "query": "?shot=cast&seed=15" },
+  { "name": "3-trout-landed.jpg", "query": "?shot=catch&seed=15" },
+  { "name": "4-dusk-tackle.jpg", "query": "?shot=ledger&seed=15" }
 ]

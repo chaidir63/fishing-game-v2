@@ -1,0 +1,1 @@
+{"name":"gilded-current","private":true,"type":"module","scripts":{"start":"node serve.ts","verify":"node scripts/verify.mjs","capture":"node scripts/capture.mjs"}}

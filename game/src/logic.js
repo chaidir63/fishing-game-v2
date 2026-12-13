@@ -20,6 +20,8 @@ export function release(s) {
   s.mode = 'casting'; s.timer = 0.75; s.event = 'cast';
   const spot = SPOTS[s.spot];
   let id = spot.species[Math.floor(s.rng() * spot.species.length)];
+  if (phase(s) === 'DAWN' && s.spot === 1 && s.rng() < .65) id = 3;
+  if (phase(s) === 'DAY' && s.spot === 0 && s.rng() < .55) id = 0;
   if (s.bait === 1 && s.spot === 2 && s.power > 0.5) id = 4;
   if (s.bait === 2 && s.spot === 1) id = 3;
   if (phase(s) === 'DUSK' && s.spot === 2) id = 2;

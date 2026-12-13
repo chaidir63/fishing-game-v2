@@ -2,7 +2,8 @@
 // locally without a build step: `node serve.ts` serves game/ on http://localhost:8080.
 // It sends the MIME types a browser game needs, refuses any path outside game/, and otherwise
 // does nothing clever: this is a development convenience, not a web server for the internet.
-import { createReadStream, statSync } from 'node:fs';
+import { createReadStream, statSync, readFileSync } from 'node:fs';
+import { createInterface } from 'node:readline';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,7 +38,7 @@ const MIME: Record<string, string> = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-createServer((request, response) => {
+const server = createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost');
   let pathname: string;
   try {
@@ -67,6 +68,15 @@ createServer((request, response) => {
     'cache-control': 'no-store',
   });
   createReadStream(file).pipe(response);
-}).listen(port, '127.0.0.1', () => {
-  console.log(`game/ is on http://localhost:${port}`);
 });
+if (args.includes('--stdio')) {
+  // The same static files can be served over a process pipe when TCP is unavailable.
+  createInterface({ input: process.stdin }).on('line', input => {
+    const { id, path } = JSON.parse(input);
+    const pathname = decodeURIComponent(path.split('?')[0]);
+    const file = resolve(join(root, normalize(pathname.endsWith('/') ? pathname + 'index.html' : pathname)));
+    if (!file.startsWith(root + sep)) { console.log(JSON.stringify({ id, status: 403, body: '' })); return; }
+    try { console.log(JSON.stringify({ id, status: 200, contentType: MIME[extname(file)] ?? 'application/octet-stream', body: readFileSync(file).toString('base64') })); }
+    catch { console.log(JSON.stringify({ id, status: 404, body: '' })); }
+  });
+} else server.listen(port, '127.0.0.1', () => console.log('game/ is on http://localhost:' + port));
